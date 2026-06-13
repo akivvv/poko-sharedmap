@@ -11,19 +11,19 @@ window.PK = {
     myName: '',
     deviceId: '',
     pins: {},                // id -> pin {x,y,kind,name,emoji,desc,residents?,author,authorId,createdAt}
-    drawings: {},            // id -> drawing {label,color,strokes:[[x,y,...]...],hidden,author,authorId,createdAt}
+    pixels: {},              // "gx,gy" -> "#rrggbb"  共有ピクセルアートレイヤー(46×46格子)
     baseMap: null,           // {dataUrl,width,height,name,updatedBy,updatedAt} ベース地図(切り抜き済みマスタ)
-    genMap: null,            // 同上。AI生成地図
     baseImage: null,         // 読み込み済み Image
-    genImage: null,
-    mapLayer: 'auto',        // 'auto'(生成があれば生成) | 'base' | 'gen'
-    showDrawings: false,     // 描き込みの表示トグル(標準非表示)
+    showPixels: true,        // ピクセルレイヤーの表示トグル(標準表示)
     highlightPin: null,
     pendingPokemon: null,    // 図鑑から「住処を置く」で選択中のポケモン
     pokemonList: [],         // [{no,name,emoji}]
     forceDelete: false,
     backend: null,
   },
+
+  // ---- ピクセルアート格子(ミニマップの論理ドット数。実測46×46) ----
+  GRID: 46,
 
   // ---- ピン種別(ラベルは仕様書§4) ----
   KINDS: {

@@ -24,16 +24,11 @@
   let viewInited = false;
 
   function mapSize() {
-    const m = PK.state.baseMap || PK.state.genMap;
+    const m = PK.state.baseMap;
     return m ? { w: m.width, h: m.height } : { w: 1200, h: 800 };
   }
 
-  function currentImage() {
-    const s = PK.state;
-    if (s.mapLayer === 'base') return s.baseImage;
-    if (s.mapLayer === 'gen') return s.genImage;
-    return s.genImage || s.baseImage; // auto: 生成があれば生成
-  }
+  function currentImage() { return PK.state.baseImage; }
 
   function fitView() {
     const { w, h } = mapSize();
@@ -89,8 +84,8 @@
     }
     ctx.restore();
 
-    // 描き込みオーバーレイ(標準非表示・仕様書§6)
-    if (PK.state.showDrawings && PK.draw && PK.draw.renderOverlay) {
+    // ピクセルアートレイヤー(標準表示・仕様書§6)
+    if ((PK.state.showPixels || PK.state.mode === 'draw') && PK.draw && PK.draw.renderOverlay) {
       PK.draw.renderOverlay(ctx, { view, toScreen, mapSize });
     }
 

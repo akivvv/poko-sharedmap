@@ -44,13 +44,12 @@
     : '⚠️ Firebase未設定のため「ローカルお試しモード」で起動します(この端末内だけで動作し、他の人とは共有されません)。';
   $('loginName').value = localStorage.getItem('pokomap-name') || '';
 
-  function loadMapImage(slot, m) {
-    const imgKey = slot === 'baseMap' ? 'baseImage' : 'genImage';
-    if (!m || !m.dataUrl) { state[imgKey] = null; PK.refresh(); return; }
+  function loadMapImage(m) {
+    if (!m || !m.dataUrl) { state.baseImage = null; PK.refresh(); return; }
     const img = new Image();
     img.onload = () => {
-      state[imgKey] = img;
-      if (slot === 'baseMap' && !state._viewInitDone) { state._viewInitDone = true; PK.mapview.fitView(); }
+      state.baseImage = img;
+      if (!state._viewInitDone) { state._viewInitDone = true; PK.mapview.fitView(); }
       PK.refresh();
     };
     img.src = m.dataUrl;
@@ -91,9 +90,8 @@
 
     backend.watch(data => {
       if ('pins' in data) state.pins = data.pins || {};
-      if ('drawings' in data) state.drawings = data.drawings || {};
-      if ('baseMap' in data) { state.baseMap = data.baseMap; loadMapImage('baseMap', data.baseMap); }
-      if ('genMap' in data) { state.genMap = data.genMap; loadMapImage('genMap', data.genMap); }
+      if ('pixels' in data) state.pixels = data.pixels || {};
+      if ('baseMap' in data) { state.baseMap = data.baseMap; loadMapImage(data.baseMap); }
       PK.refresh();
     });
 

@@ -342,7 +342,6 @@ PK.kanaNorm = function(str) {
       list.appendChild(div);
     }
     // お絵描きオブジェクト一覧との連携契約
-    PK.draw && PK.draw.renderListItems && PK.draw.renderListItems(list);
   }
   PK.on('refresh', renderList);
 
