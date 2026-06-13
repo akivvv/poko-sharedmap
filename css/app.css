@@ -1,0 +1,125 @@
+:root {
+  --bg: #1e2530; --panel: #2a3342; --panel2: #343f52;
+  --text: #e8ecf2; --sub: #9aa7ba; --accent: #ffcb05; --accent2: #3b6fd4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", "Meiryo", sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--panel); border-bottom: 2px solid var(--accent); flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; color: var(--accent); white-space: nowrap; }
+header .status { font-size: 12px; color: var(--sub); white-space: nowrap; }
+header .status.ok::before { content: "●"; color: #5fd45f; margin-right: 4px; }
+header .status.ng::before { content: "●"; color: #d45f5f; margin-right: 4px; }
+header .spacer { flex: 1; }
+button { background: var(--panel2); border: 1px solid #4a5870; color: var(--text); border-radius: 6px; padding: 7px 10px; cursor: pointer; font-size: 13px; }
+button:hover { background: #41506a; }
+button.primary { background: var(--accent2); border-color: var(--accent2); }
+button.danger { background: #8a3a3a; border-color: #8a3a3a; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+input[type=text], input[type=password], select, textarea { background: var(--panel2); border: 1px solid #4a5870; color: var(--text); border-radius: 6px; padding: 7px 9px; font-family: inherit; font-size: 14px; }
+
+#main { display: flex; flex: 1; overflow: hidden; }
+
+/* ---- マップ ---- */
+#maparea { flex: 1; position: relative; overflow: hidden; background: #141a23; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#mapcontrols { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+#mapcontrols button { width: 40px; height: 40px; font-size: 17px; padding: 0; opacity: .92; }
+
+/* モード切替(👁️表示 / 📍ピン / ✏️お絵描き) */
+#modebar { position: absolute; top: 10px; left: 10px; display: flex; gap: 4px; background: rgba(30,37,48,.92); border: 1px solid #4a5870; border-radius: 24px; padding: 4px; z-index: 15; }
+#modebar button { border: none; background: transparent; border-radius: 20px; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+#modebar button.active { background: var(--accent); color: #1e2530; font-weight: bold; }
+
+/* お絵描きツールバー(お絵描きモード中のみ表示。中身は draw.js 担当) */
+#drawbar { position: absolute; top: 60px; left: 10px; display: flex; gap: 6px; align-items: center; background: rgba(30,37,48,.92); border: 1px solid #4a5870; border-radius: 12px; padding: 8px; z-index: 15; max-width: calc(100% - 20px); flex-wrap: wrap; }
+
+/* ---- サイドバー / ボトムシート ---- */
+#sidebar { width: 300px; background: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
+#tabs { display: flex; }
+#tabs button { flex: 1; border-radius: 0; border: none; border-bottom: 2px solid transparent; background: var(--panel); padding: 10px 0; }
+#tabs button.active { border-bottom-color: var(--accent); color: var(--accent); font-weight: bold; }
+.tabbody { flex: 1; overflow-y: auto; padding: 10px; display: none; flex-direction: column; gap: 6px; }
+.tabbody.active { display: flex; }
+#sidebar .search { width: 100%; }
+
+.pin-item, .dex-item { background: var(--panel2); border-radius: 8px; padding: 8px; cursor: pointer; border-left: 4px solid gray; }
+.pin-item:hover, .dex-item:hover { background: #41506a; }
+.pin-item .name { font-weight: bold; font-size: 13px; display: flex; align-items: center; }
+.pin-item .name span { flex: 1; }
+.pin-item .meta, .dex-item .meta { font-size: 11px; color: var(--sub); }
+.pin-item .desc { font-size: 12px; margin-top: 2px; white-space: pre-wrap; }
+.dex-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-left-width: 3px; }
+.dex-item .emoji { font-size: 18px; width: 24px; text-align: center; }
+.dex-item .dname { flex: 1; font-size: 13px; }
+.dex-item .dno { font-size: 10px; color: var(--sub); }
+.dex-item.taken { border-left-color: #5fd45f; }
+.dex-item.free { border-left-color: #4a5870; opacity: .85; }
+.badge { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: #2f5d33; color: #b8e6b8; white-space: nowrap; }
+.badge.free { background: #3a4456; color: var(--sub); }
+
+.switchrow { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); padding: 6px 2px; }
+.switchrow input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ---- ダイアログ ---- */
+dialog { background: var(--panel); color: var(--text); border: 1px solid #4a5870; border-radius: 12px; padding: 20px; min-width: 340px; max-width: 92vw; }
+dialog::backdrop { background: rgba(0,0,0,.55); }
+dialog h3 { margin: 0 0 12px; color: var(--accent); font-size: 16px; }
+dialog label { display: block; font-size: 12px; color: var(--sub); margin: 10px 0 4px; }
+dialog input[type=text], dialog input[type=password], dialog select, dialog textarea { width: 100%; }
+dialog textarea { resize: vertical; }
+dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+#exportText { width: min(70vw, 800px); height: 50vh; font-family: Consolas, monospace; font-size: 12px; }
+
+/* ポケモン選択 */
+#pokePickList { max-height: 200px; overflow-y: auto; border: 1px solid #4a5870; border-radius: 6px; margin-top: 4px; }
+.pick-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; cursor: pointer; font-size: 13px; }
+.pick-item:hover { background: #41506a; }
+.pick-item.taken { opacity: .5; }
+.pick-item .who { margin-left: auto; font-size: 10px; color: var(--sub); }
+#pokeSelected { margin-top: 6px; font-size: 14px; }
+
+/* ---- ログイン ---- */
+#login { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; align-items: center; justify-content: center; }
+#login .box { background: var(--panel); border: 1px solid #4a5870; border-radius: 14px; padding: 28px; width: min(380px, 92vw); display: flex; flex-direction: column; gap: 10px; }
+#login h1 { color: var(--accent); font-size: 20px; margin: 0 0 6px; text-align: center; }
+#login .note { font-size: 12px; color: var(--sub); line-height: 1.6; }
+#login .err { font-size: 12px; color: #ff9c9c; min-height: 1em; }
+
+/* ---- メニュー/ボトムシート/トースト(デスクトップでは素通し) ---- */
+#menuBtn { display: none; }
+#actions { display: contents; }
+#sheetHandle { display: none; }
+#toast { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); background: rgba(20,26,35,.96); border: 1px solid var(--accent); color: var(--text); padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; max-width: 90vw; text-align: center; }
+#toast.show { opacity: 1; }
+
+/* ---- スマホ: マップ全画面+ボトムシート ---- */
+@media (max-width: 800px) {
+  header { padding: 8px 10px; gap: 8px; flex-wrap: nowrap; }
+  header h1 { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #whoami { display: none; }
+  button { min-height: 40px; }
+  #menuBtn { display: block; font-size: 18px; padding: 6px 13px; }
+  #actions { display: flex; position: fixed; top: 52px; right: 8px; z-index: 50; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid #4a5870; border-radius: 12px; padding: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.5); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .18s, transform .18s, visibility .18s; }
+  #actions.open { visibility: visible; opacity: 1; transform: none; }
+  #actions button { width: 100%; text-align: left; padding: 12px 14px; font-size: 14px; }
+
+  #main { position: relative; }
+  #maparea { position: absolute; inset: 0; }
+  #mapcontrols { bottom: 84px; }
+  #mapcontrols button { width: 46px; height: 46px; font-size: 20px; }
+  #modebar button { min-height: 0; padding: 9px 12px; }
+
+  #sidebar { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 56dvh; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.45); transform: translateY(calc(100% - 68px)); transition: transform .22s ease-out; z-index: 20; }
+  #sidebar.open { transform: none; }
+  #sheetHandle { display: flex; justify-content: center; padding: 9px 0 4px; cursor: pointer; }
+  #sheetHandle .bar { width: 44px; height: 5px; border-radius: 3px; background: #56657d; }
+  #tabs button { padding: 12px 0; font-size: 14px; min-height: 0; }
+  .pin-item, .dex-item { padding: 12px 10px; }
+  .dex-item { gap: 10px; }
+  .dex-item .dname, .pin-item .name { font-size: 14px; }
+  .pick-item { padding: 11px 10px; }
+
+  dialog { margin: auto auto 0; width: 100vw; max-width: 100vw; min-width: 0; border-radius: 16px 16px 0 0; border-left: none; border-right: none; border-bottom: none; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+  #exportText { width: 100%; height: 44vh; }
+}
