@@ -2,7 +2,7 @@
 // Firebase コンソール (https://console.firebase.google.com/) でプロジェクトを作成し、
 // 「ウェブアプリを追加」で表示される firebaseConfig の中身をここに貼り付けてください。
 // null のままだとローカルお試しモード(この端末内だけで動作・共有なし)になります。
-const firebaseConfig = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyB7BZAsdkEpUr323Hn79HQLhtUqSh7JxIg",
   authDomain: "pokopoke-sharedmap.firebaseapp.com",
   databaseURL: "https://pokopoke-sharedmap-default-rtdb.asia-southeast1.firebasedatabase.app",
