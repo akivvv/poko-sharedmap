@@ -165,6 +165,10 @@
       PK.emit('map:tap', { x: Math.round(ip.x), y: Math.round(ip.y) });
     }
     if (pointers.size === 0) dragInfo = null;
+    if (pointers.size === 1 && dragInfo) {
+      const [p] = [...pointers.values()];
+      dragInfo = { moved: false, lastX: p.x, lastY: p.y };
+    }
   });
   canvas.addEventListener('pointercancel', e => {
     pointers.delete(e.pointerId);
